@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Historia de San Lorenzo</title>
+    <style>
+:root {
+  --accent: hsl(208, 23%, 21%); /* azul principal */
+  --accent-2: #4f5a77;          /* azul grisáceo */
+  --bg-light: #f9f9f9;
+  --bg-dark: #ffffff;
+  --text-dark: #2c3e50;
+  --text-muted: #555;
+}
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.7;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  padding: 40px 20px;
+}
+
+/* Títulos principales */
+h1 {
+  text-align: center;
+  font-size: 2.6rem;
+  color: var(--accent-2);
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+  position: relative;
+}
+h1::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: var(--accent);
+  margin: 14px auto 0;
+  border-radius: 10px;
+}
+
+/* Subtítulos */
+h2 {
+  color: var(--accent-2);
+  font-size: 1.6rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* Sección de lugares históricos */
+.lugar {
+  background: var(--bg-dark);
+  border-radius: 18px;
+  padding: 24px;
+  margin: 0 auto 40px;
+  max-width: 900px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.lugar:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+}
+
+/* Imágenes */
+.imagen {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  margin: 16px 0 20px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Párrafos */
+.lugar p {
+  color: var(--text-muted);
+  text-align: justify;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Botón (por si querés agregar enlaces) */
+.btn {
+  display: block;
+  margin: 22px auto 0;
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 999px;
+  text-decoration: none;
+  width: fit-content;
+  transition: transform .2s ease, background .25s ease;
+}
+.btn:hover {
+  background: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .menu-icono { display:block; }
+
+  /* Menú lateral fijo */
+  .menu { position: relative; z-index: 1200; }
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: -260px;                 /* oculto */
+    width: 260px;
+    height: 100vh;
+    background: rgba(0,0,0,.95);
+    padding: 28px 20px;
+    border-right: 1px solid rgba(255,255,255,.08);
+    transition: left .3s ease;
+    z-index: 1300;
+  }
+  .navbar ul { flex-direction: column; gap: 18px; }
+  #menu:checked ~ .navbar { left: 0; }
+
+  /* Overlay a pantalla completa */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+    z-index: 1100;
+  }
+
+  /* Contenido desplazable cuando el menú está abierto */
+  .page { transition: transform .3s ease; will-change: transform; }
+
+  /* Preferencia: usar :has() cuando está disponible */
+  @supports selector(body:has(#menu:checked)) {
+    body:has(#menu:checked) .page { transform: translateX(260px); }
+    body:has(#menu:checked) .overlay { opacity: 1; pointer-events: auto; }
+    body:has(#menu:checked) { overflow: hidden; }
+  }
+
+  /* Fallback para navegadores sin :has() (activado vía JS) */
+  body.menu-open .page { transform: translateX(260px); }
+  body.menu-open .overlay { opacity: 1; pointer-events: auto; }
+  body.menu-open { overflow: hidden; }
+}
+            
+        .btn-1 { 
+        display: block;              /* para poder centrarlo con margin */
+        margin: 20px auto;           /* lo centra en su sección */
+        width: fit-content;          /* se ajusta al texto */
+        padding:12px 26px; 
+        background: var(--accent); 
+        color:#fffbfb; 
+        border-radius: 999px; 
+        font-weight:700; 
+        text-decoration:none; 
+        transition: transform .15s ease, background .25s ease; 
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Historia de San Lorenzo</h2>
+    <p>
+        Los orígenes de la actual ciudad de San Lorenzo se remontan a los primeros años del siglo XVII.
+        Alrededor de 1604, los jesuitas comenzaron a asentarse en la zona conocida como Ñu Guazú o Balsequillo,
+        muy cercana a lo que hoy corresponde a los límites de Asunción y Fernando de la Mora. Allí establecieron
+        reducciones y encomiendas, con el objetivo de evangelizar a los indígenas y, al mismo tiempo, aprovechar
+        las tierras para la agricultura y la ganadería. Estos primeros pobladores no conformaban todavía una ciudad,
+        pero fueron sentando las bases de lo que con el tiempo se transformaría en una de las urbes más importantes del Paraguay.
+    </p>
+
+    <p>
+        Un acontecimiento fundamental para la región ocurrió en 1767, cuando el rey Carlos III de España decretó
+        la expulsión de los jesuitas de todos los territorios del Imperio Español. Con esta medida, las estancias,
+        capillas y tierras que los jesuitas administraban pasaron a manos de la Corona. Fue en ese contexto que,
+        pocos años después, el entonces gobernador del Paraguay, Agustín Fernando de Pinedo, decidió fundar oficialmente
+        una villa en esas tierras. Así, el 10 de agosto de 1775, se creó la Villa de San Lorenzo del Campo Grande. 
+        La elección de la fecha no fue casual: coincidía con la festividad de San Lorenzo Mártir, un diácono romano
+        que murió quemado vivo por defender su fe, y que desde entonces pasó a ser el santo patrono de la ciudad.
+    </p>
+
+    <p>
+        Desde sus inicios, San Lorenzo tuvo una marcada identidad religiosa. Los jesuitas habían construido una capilla
+        muy sencilla, conocida como Capilla Cue, que se convirtió en el primer centro espiritual y comunitario del lugar.
+        Con el paso del tiempo, esta pequeña construcción fue quedando en ruinas y hacia 1852 fue demolida. Al año siguiente,
+        en 1853, comenzó la edificación de un nuevo templo, ubicado en el lugar donde actualmente se encuentra la Catedral
+        de San Lorenzo, un edificio que hoy es considerado uno de los símbolos históricos más importantes de la ciudad.
+    </p>
+
+    <p>
+        Durante el siglo XIX, la villa comenzó a crecer lentamente. Muchas familias se fueron instalando en torno al templo
+        y cerca de manantiales, pues el acceso al agua era un factor decisivo para la vida cotidiana. San Lorenzo también
+        se benefició de su posición geográfica estratégica, ya que estaba ubicada en el camino que conectaba a Asunción con
+        otras localidades del interior. Aunque el crecimiento en esta etapa fue modesto, la villa ya empezaba a tomar forma
+        como un punto de referencia dentro de la región.
+    </p>
+
+    <p>
+        El gran impulso para San Lorenzo llegó en 1889, con la instalación de la Universidad Nacional de Asunción (UNA).
+        La llegada de la máxima casa de estudios del país fue un hecho decisivo que transformó para siempre la identidad
+        de la ciudad. A partir de ese momento, San Lorenzo se convirtió en un lugar de encuentro para miles de estudiantes
+        provenientes de todos los rincones del Paraguay. Este hecho le dio un carácter único y marcó el inicio de su reconocimiento
+        como la “Ciudad Universitaria”, título que conserva con orgullo hasta la actualidad.
+    </p>
+
+    <p>
+        El siglo XX trajo consigo un crecimiento acelerado. La expansión de barrios residenciales, el aumento del comercio
+        y la llegada de pequeñas y medianas industrias impulsaron la modernización de San Lorenzo. Su cercanía con Asunción
+        facilitó el proceso de integración al Área Metropolitana, convirtiéndola en una ciudad clave dentro del Gran Asunción.
+        La actividad estudiantil y académica se complementó con un dinamismo comercial cada vez mayor, lo que convirtió
+        a San Lorenzo en un polo económico, cultural y social.
+    </p>
+
+    <p>
+        Actualmente, San Lorenzo es una de las ciudades más importantes y pobladas del Paraguay. Su vida universitaria sigue
+        siendo uno de sus rasgos más destacados, ya que alberga no solo la UNA, sino también institutos y centros educativos
+        de nivel superior que atraen a jóvenes de distintas partes del país. A esto se suman sus centros comerciales, hospitales,
+        industrias y espacios culturales, que hacen de la ciudad un lugar vibrante y lleno de movimiento.
+    </p>
+
+    <p>
+        Al mismo tiempo, San Lorenzo conserva con orgullo sus tradiciones religiosas y culturales. Cada 10 de agosto, la ciudad
+        celebra con fervor la festividad de San Lorenzo Mártir, combinando actos litúrgicos, procesiones y actividades populares
+        que refuerzan el sentido de pertenencia de los sanlorenzanos.
+    </p>
+
+    <p>
+        En conclusión, San Lorenzo es una ciudad que combina historia, fe, educación y modernidad. Nació como un asentamiento
+        jesuítico en el siglo XVII, se consolidó como villa en 1775, creció alrededor de su iglesia y dio un salto decisivo
+        con la llegada de la Universidad Nacional en 1889. Hoy, es un espacio donde conviven lo antiguo y lo nuevo: la tradición
+        de su santo patrono y su catedral, con la energía de miles de estudiantes y el dinamismo de una urbe en constante desarrollo.
+    </p>
+
+     <div class="lugar">
+        <h2>Escudo de San Lorenzo - Significado</h2>
+        <img src="images/escudooo.jpeg" alt="Municipalidad de San Lorenzo" class="imagen">
+        <p></div>
+            <li><strong>🔔 San Lorenzo Mártir</strong> → Representa al Santo Patrono, la fé cristiana y los orígenes religiosos de ña comunidad.</li>
+
+            <li><strong>⛪️ Primer Templo</strong> → Simboliza al primer templo y la parte histórica.</li>
+
+            <li><strong>🎓 Birrete Académico</strong> → Representa a la Universidad Nacional de Asunción (UNA) que dió identidad a San Lorenzo como la “Ciudad Universitaria”..</li>
+
+            <li><strong>✨ Gorro Frigio</strong> → Símbolo de la libertad que tienen los pueblos.</li>
+
+            <li><strong>💚 Color Verde</strong> → Lo que rodea el escudo representa la esperanza, la vida y la naturaleza de la región.</li>
+
+            <li><strong>❤️ Color Rojo</strong> → El fondo está asociado al sacrificio, la valentía y la pasión, cualidades atribuidas tanto a San Lorenzo Mártir como al espíritu de los ciudadanos.</li>
+        </p>
+    </div>
+
+    <h2>Línea de tiempo de San Lorenzo</h2>
+    <ul>
+        <li><strong>1604</strong> → Primeros asentamientos jesuíticos en Ñu Guazú (Balsequillo).</li>
+        <li><strong>1767</strong> → Expulsión de los jesuitas por la Corona española.</li>
+        <li><strong>10 de agosto de 1775</strong> → Fundación oficial de la Villa de San Lorenzo del Campo Grande por Agustín Fernando de Pinedo.</li>
+        <li><strong>1852–1853</strong> → Destrucción de Capilla Cue y construcción del nuevo templo (actual Catedral).</li>
+        <li><strong>1889</strong> → Instalación de la Universidad Nacional de Asunción (UNA) en San Lorenzo.</li>
+        <li><strong>Siglo XX</strong> → Expansión urbana, comercial e industrial; integración al Gran Asunción.</li>
+        <li><strong>Actualidad</strong> → Ciudad Universitaria, polo educativo y económico; mantiene vivas sus tradiciones religiosas y culturales.</li>
+    </ul>
+       <a href="index.html" class="btn-1">Inicio</a>
+     <a href="lugares-historicos.html" class="btn-1">Lugares Históricos</a>
+</body>
+</html>
